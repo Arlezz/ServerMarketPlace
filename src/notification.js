@@ -1,11 +1,12 @@
 const { response } = require("express");
-const admin = require("firebase-admin");
+const { initializeApp, cert } = require("firebase-admin/app");
+const { getMessaging } = require("firebase-admin/messaging");
 
 
 function initFirebase(){
     const serviceAccount = require(__dirname+"/keys/marketplaceproyect-bf427-firebase-adminsdk-rn5uo-d55f3d0348.json");
-    admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
+    initializeApp({
+        credential: cert(serviceAccount),
     });
 }
 initFirebase();
@@ -36,7 +37,7 @@ function sendPushToTopic(notificacion){
 module.exports = {sentPushToOneUser,sendPushToTopic}
 
 function sendMessage(message){
-    admin.messaging().send(message)
+    getMessaging().send(message)
         .then((response)=>{
             console.log("Successfully send message",response);
         })
